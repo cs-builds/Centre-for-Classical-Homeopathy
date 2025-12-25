@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Centre for Classical Homeopathy - MG Road Branch</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts (Cinzel for headings, Inter for body to give Classical feel) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base Setup */
+        :root {
+            --primary: #0f766e; /* Teal 700 */
+            --secondary: #115e59; /* Teal 800 */
+            --accent: #d4af37; /* Gold */
+            --bg-soft: #f0fdfa; /* Teal 50 */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+            color: #1e293b; /* Slate 800 */
+        }
+
+        h1, h2, h3, .serif-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Custom Premium Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        /* Safe Area */
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInScale { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+        @keyframes pulseSoft { 0%, 100% { opacity: 0.8; transform: scale(1); } 50% { opacity: 1; transform: scale(1.02); } }
+        @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+        
+        .animate-enter { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-enter-scale { animation: fadeInScale 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-header { animation: slideDown 0.6s ease-out forwards; }
+        .animate-pulse-soft { animation: pulseSoft 3s infinite ease-in-out; }
+
+        /* Stagger Delays */
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+
+        /* Navigation Active State */
+        .nav-item.active { color: #0f766e; transform: translateY(-2px); }
+        .nav-item.active .nav-icon-bg { background-color: #ccfbf1; color: #0f766e; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15); }
+    </style>
+</head>
+<body class="selection:bg-teal-100 antialiased bg-slate-50">
+
+    <!-- Premium Header -->
+    <header class="animate-header fixed top-0 left-0 right-0 z-50 glass-panel shadow-sm h-18 flex items-center justify-between px-5 py-3 transition-all duration-300">
+        <div class="flex items-center gap-3">
+            <div class="bg-gradient-to-br from-teal-600 to-emerald-700 p-2 rounded-xl shadow-lg shadow-teal-700/20">
+                <i data-lucide="flower-2" class="w-6 h-6 text-white"></i>
+            </div>
+            <div class="flex flex-col">
+                <h1 class="text-sm font-bold text-slate-800 leading-tight tracking-tight">Centre for Classical Homeopathy</h1>
+                <p class="text-[10px] font-medium text-teal-600 uppercase tracking-widest mt-0.5">MG Road Branch</p>
+            </div>
+        </div>
+        <button onclick="openWhatsApp()" class="bg-slate-50 p-2 rounded-full border border-slate-200 shadow-sm active:scale-95 transition-transform">
+            <i data-lucide="message-circle" class="w-5 h-5 text-teal-700"></i>
+        </button>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app-content" class="min-h-screen pt-24 pb-36">
+        <!-- Content injected via JS -->
+    </main>
+
+    <!-- Premium Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 glass-panel border-t border-slate-200 pb-safe pt-2 px-3 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.1)] z-50 rounded-t-3xl">
+        <div class="flex justify-between items-center max-w-lg mx-auto px-2">
+            
+            <button onclick="switchTab('home')" class="nav-item active flex flex-col items-center gap-1.5 p-2 transition-all duration-300 group" id="nav-home">
+                <div class="nav-icon-bg p-2 rounded-2xl text-slate-400 group-hover:text-slate-600 transition-colors">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[10px] font-semibold tracking-wide text-slate-500 group-hover:text-slate-700">Home</span>
+            </button>
+
+            <button onclick="switchTab('treatments')" class="nav-item flex flex-col items-center gap-1.5 p-2 transition-all duration-300 group" id="nav-treatments">
+                <div class="nav-icon-bg p-2 rounded-2xl text-slate-400 group-hover:text-slate-600 transition-colors">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[10px] font-semibold tracking-wide text-slate-500 group-hover:text-slate-700">Treatments</span>
+            </button>
+
+            <button onclick="switchTab('doctors')" class="nav-item flex flex-col items-center gap-1.5 p-2 transition-all duration-300 group" id="nav-doctors">
+                <div class="nav-icon-bg p-2 rounded-2xl text-slate-400 group-hover:text-slate-600 transition-colors">
+                    <i data-lucide="stethoscope" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[10px] font-semibold tracking-wide text-slate-500 group-hover:text-slate-700">Doctors</span>
+            </button>
+
+            <button onclick="switchTab('appointments')" class="nav-item flex flex-col items-center gap-1.5 p-2 transition-all duration-300 group" id="nav-appointments">
+                <div class="nav-icon-bg p-2 rounded-2xl text-slate-400 group-hover:text-slate-600 transition-colors">
+                    <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[10px] font-semibold tracking-wide text-slate-500 group-hover:text-slate-700">Book</span>
+            </button>
+
+            <button onclick="switchTab('contact')" class="nav-item flex flex-col items-center gap-1.5 p-2 transition-all duration-300 group" id="nav-contact">
+                <div class="nav-icon-bg p-2 rounded-2xl text-slate-400 group-hover:text-slate-600 transition-colors">
+                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[10px] font-semibold tracking-wide text-slate-500 group-hover:text-slate-700">Contact</span>
+            </button>
+
+        </div>
+    </nav>
+
+    <script>
+        // --- Configuration ---
+        const CONFIG = {
+            whatsappNumber: "919916519128",
+            clinicName: "Centre for Classical Homeopathy MG Road Branch",
+            address: "Bluemoon Complex, Mahatma Gandhi Road, Shanthala Nagar, Ashok Nagar, Bengaluru, Karnataka 560001",
+            mapEmbed: "https://maps.google.com/maps?q=Bluemoon%20Complex%2C%20Mahatma%20Gandhi%20Road%2C%20Bengaluru&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        };
+
+        // --- Content Data ---
+        const treatments = [
+            { id: 1, title: "Constitutional Medicine", desc: "Holistic treatment tailored to your individual physical and emotional makeup.", icon: "user-check" },
+            { id: 2, title: "Chronic Ailments", desc: "Deep healing for arthritis, asthma, allergies, and autoimmune conditions.", icon: "activity" },
+            { id: 3, title: "Skin & Hair Care", desc: "Gentle remedies for psoriasis, eczema, alopecia, and acne.", icon: "sun" },
+            { id: 4, title: "Pediatric Homeopathy", desc: "Safe, sweet-tasting, non-toxic medicine specifically for children.", icon: "baby" },
+            { id: 5, title: "Psychological Wellness", desc: "Support for anxiety, depression, and stress management.", icon: "brain" },
+            { id: 6, title: "Women's Health", desc: "Natural balance for hormonal issues, PCOD, and menopause.", icon: "heart-handshake" },
+        ];
+
+        const doctors = [
+            { 
+                id: 1, 
+                name: "Dr. Ananya Rao", 
+                role: "Senior Homeopath", 
+                exp: "20+ Years Experience", 
+                qual: "BHMS, MD (Hom)", 
+                desc: "Renowned for her expertise in classical constitutional prescribing and chronic disease management." 
+            },
+            { 
+                id: 2, 
+                name: "Dr. Vikram Sethi", 
+                role: "Consultant Physician", 
+                exp: "15+ Years Experience", 
+                qual: "BHMS, MSc (Psychology)", 
+                desc: "Specializes in psychosomatic disorders and pediatric homeopathy with a gentle approach." 
+            }
+        ];
+
+        const hours = [
+            { day: "Monday", time: "10:00 AM - 7:00 PM" },
+            { day: "Tuesday", time: "10:00 AM - 7:00 PM" },
+            { day: "Wednesday", time: "10:00 AM - 7:00 PM" },
+            { day: "Thursday", time: "10:00 AM - 7:00 PM" },
+            { day: "Friday", time: "10:00 AM - 7:00 PM" },
+            { day: "Saturday", time: "10:00 AM - 7:00 PM" },
+            { day: "Sunday", time: "Closed", isClosed: true },
+        ];
+
+        // --- Core Functions ---
+
+        function openWhatsApp() {
+            const text = `Hello Centre for Classical Homeopathy MG Road Branch, I would like to book an appointment. Please help with available dates and timings.`;
+            const encodedText = encodeURIComponent(text);
+            window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodedText}`, '_blank');
+        }
+
+        function getFooterHTML() {
+            return `
+            <div class="pt-12 pb-6 text-center opacity-70">
+                <div class="w-12 h-0.5 bg-slate-300 mx-auto mb-4 rounded-full"></div>
+                <p class="text-[10px] text-slate-400 font-bold tracking-[0.2em] uppercase">
+                    Powered By <span class="text-teal-600">Shridhar Group of Company</span>
+                </p>
+            </div>
+            `;
+        }
+
+        // --- View Generators ---
+
+        function getHomeHTML() {
+            return `
+            <div class="px-5 space-y-8 max-w-lg mx-auto animate-enter">
+                
+                <!-- Hero Section -->
+                <div class="relative overflow-hidden rounded-[2rem] shadow-2xl animate-enter-scale group">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800')] bg-cover bg-center"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-teal-900 via-teal-900/60 to-transparent opacity-90"></div>
+                    
+                    <div class="relative z-10 p-8 text-white h-[420px] flex flex-col justify-end">
+                        <div class="mb-auto pt-4 flex justify-between items-start">
+                            <div class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 flex items-center gap-1.5">
+                                <i data-lucide="award" class="w-3 h-3 text-yellow-400"></i>
+                                <span class="text-[10px] font-bold tracking-wider uppercase">Premium Healthcare</span>
+                            </div>
+                            <div class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 flex items-center gap-1.5">
+                                <i data-lucide="star" class="w-3 h-3 text-yellow-400 fill-yellow-400"></i>
+                                <span class="text-[10px] font-bold">4.9/5</span>
+                            </div>
+                        </div>
+
+                        <h2 class="text-3xl font-bold leading-tight mb-2 serif-font">Healing with <br/>Nature's Wisdom</h2>
+                        <p class="text-teal-50 text-sm leading-relaxed mb-6 opacity-90 font-light">
+                            Experience the gentle power of Classical Homeopathy at our elite MG Road facility. Trusted care for chronic and acute ailments.
+                        </p>
+
+                        <div class="flex flex-col gap-3">
+                            <button onclick="switchTab('appointments')" class="w-full bg-white text-teal-900 font-bold py-4 rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                                Book Appointment
+                            </button>
+                            <div class="flex items-center justify-center gap-2 text-xs text-teal-200/80 font-medium">
+                                <i data-lucide="map-pin" class="w-3 h-3"></i>
+                                Bluemoon Complex, MG Road, Bengaluru
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission Statement -->
+                <div class="text-center px-4 animate-enter delay-100">
+                    <h3 class="serif-font text-xl font-bold text-slate-800 mb-2">"Similia Similibus Curentur"</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed italic">
+                        Like cures like. We believe in stimulating the body's own healing power to restore health gently and permanently.
+                    </p>
+                </div>
+
+                <!-- Premium Stats Grid -->
+                <div class="grid grid-cols-2 gap-4 animate-enter delay-200">
+                    <div class="glass-card p-5 rounded-2xl flex flex-col items-center text-center gap-2">
+                        <div class="bg-teal-50 p-3 rounded-full text-teal-700 mb-1">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-sm">Safe & Natural</h4>
+                        <p class="text-[10px] text-slate-500">Zero Side Effects</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl flex flex-col items-center text-center gap-2">
+                        <div class="bg-teal-50 p-3 rounded-full text-teal-700 mb-1">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-sm">Patient Focused</h4>
+                        <p class="text-[10px] text-slate-500">Holistic Approach</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl flex flex-col items-center text-center gap-2">
+                        <div class="bg-teal-50 p-3 rounded-full text-teal-700 mb-1">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-sm">Expert Doctors</h4>
+                        <p class="text-[10px] text-slate-500">Certified Specialists</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl flex flex-col items-center text-center gap-2">
+                        <div class="bg-teal-50 p-3 rounded-full text-teal-700 mb-1">
+                            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-sm">Ethical Care</h4>
+                        <p class="text-[10px] text-slate-500">Transparent Pricing</p>
+                    </div>
+                </div>
+
+                <!-- Info Block -->
+                <div class="bg-gradient-to-r from-teal-800 to-teal-900 rounded-2xl p-6 text-white shadow-xl animate-enter delay-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+                    <h3 class="serif-font text-lg font-bold mb-2 relative z-10">Why Choose Classical Homeopathy?</h3>
+                    <p class="text-teal-100 text-xs leading-relaxed mb-4 relative z-10">
+                        Unlike conventional medicine which often suppresses symptoms, homeopathy treats the root cause. At our MG Road branch, we follow the purest principles of Hahnemannian homeopathy.
+                    </p>
+                    <button onclick="switchTab('treatments')" class="text-xs font-bold bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg backdrop-blur-sm transition-colors border border-white/20 flex items-center gap-2 w-fit">
+                        Discover Our Treatments <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                    </button>
+                </div>
+
+                ${getFooterHTML()}
+            </div>
+            `;
+        }
+
+        function getTreatmentsHTML() {
+            return `
+            <div class="px-5 max-w-lg mx-auto space-y-6 animate-enter">
+                <div class="text-center mb-2">
+                    <h2 class="serif-font text-2xl font-bold text-teal-900">Our Expertise</h2>
+                    <p class="text-slate-500 text-xs uppercase tracking-widest font-medium mt-1">Holistic Healing Solutions</p>
+                </div>
+
+                <div class="grid gap-4">
+                    ${treatments.map((item, idx) => `
+                        <div class="glass-card p-5 rounded-2xl flex items-start gap-4 hover:bg-white/80 transition-all duration-300 animate-enter delay-${idx*100}">
+                            <div class="p-3 bg-gradient-to-br from-teal-50 to-emerald-50 rounded-xl text-teal-700 shadow-sm shrink-0 border border-teal-100">
+                                <i data-lucide="${item.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex-1 pt-1">
+                                <h3 class="font-bold text-slate-800 mb-1 serif-font">${item.title}</h3>
+                                <p class="text-xs text-slate-500 leading-relaxed font-light">${item.desc}</p>
+                            </div>
+                            <div class="self-center">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div class="p-6 bg-slate-100 rounded-2xl text-center mt-6">
+                    <p class="text-xs text-slate-500 italic mb-3">"The highest ideal of cure is rapid, gentle and permanent restoration of the health."</p>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase">- Samuel Hahnemann</p>
+                </div>
+
+                ${getFooterHTML()}
+            </div>
+            `;
+        }
+
+        function getDoctorsHTML() {
+            return `
+            <div class="px-5 max-w-lg mx-auto space-y-6 animate-enter">
+                <div class="text-center mb-2">
+                    <h2 class="serif-font text-2xl font-bold text-teal-900">Our Specialists</h2>
+                    <p class="text-slate-500 text-xs uppercase tracking-widest font-medium mt-1">Trusted Hands</p>
+                </div>
+
+                ${doctors.map((doc, idx) => `
+                    <div class="bg-white rounded-[1.5rem] overflow-hidden shadow-lg shadow-slate-200/50 border border-slate-100 animate-enter delay-${idx*100}">
+                        <div class="h-28 bg-gradient-to-r from-teal-800 to-emerald-800 relative">
+                             <div class="absolute -bottom-10 left-6 w-24 h-24 rounded-full border-4 border-white bg-slate-200 flex items-center justify-center shadow-md overflow-hidden">
+                                 <div class="bg-slate-300 w-full h-full flex items-center justify-center">
+                                    <i data-lucide="user" class="w-10 h-10 text-slate-500"></i>
+                                 </div>
+                             </div>
+                        </div>
+                        <div class="pt-12 px-6 pb-6">
+                            <div class="flex justify-between items-start mb-1">
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-900 serif-font">${doc.name}</h3>
+                                    <p class="text-teal-600 text-xs font-bold uppercase tracking-wider">${doc.role}</p>
+                                </div>
+                                <div class="bg-emerald-50 text-emerald-700 px-2 py-1 rounded-md text-[10px] font-bold flex items-center gap-1 border border-emerald-100">
+                                    <i data-lucide="check-circle" class="w-3 h-3"></i> Verified
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3 mt-4">
+                                <div class="flex items-center gap-2 text-xs text-slate-500">
+                                    <i data-lucide="graduation-cap" class="w-4 h-4 text-teal-500"></i> ${doc.qual}
+                                </div>
+                                <div class="flex items-center gap-2 text-xs text-slate-500">
+                                    <i data-lucide="clock" class="w-4 h-4 text-teal-500"></i> ${doc.exp}
+                                </div>
+                                <p class="text-sm text-slate-600 mt-2 leading-relaxed font-light border-t border-slate-50 pt-3">
+                                    ${doc.desc}
+                                </p>
+                            </div>
+
+                            <button onclick="switchTab('appointments')" class="w-full mt-6 py-3 bg-slate-900 text-white rounded-xl font-semibold text-xs uppercase tracking-wider shadow-lg hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 active:scale-95 transform">
+                                Book Consultation
+                            </button>
+                        </div>
+                    </div>
+                `).join('')}
+
+                ${getFooterHTML()}
+            </div>
+            `;
+        }
+
+        function getAppointmentsHTML() {
+            return `
+            <div class="px-5 min-h-[calc(100vh-10rem)] flex flex-col animate-enter-scale max-w-lg mx-auto">
+                <div class="flex-1 flex flex-col justify-center items-center text-center space-y-8 py-8">
+                    
+                    <div class="relative w-28 h-28">
+                         <div class="absolute inset-0 bg-teal-500 rounded-full opacity-10 animate-pulse-soft"></div>
+                         <div class="absolute inset-2 bg-teal-500 rounded-full opacity-10 animate-pulse-soft delay-200"></div>
+                         <div class="relative w-full h-full bg-gradient-to-br from-teal-600 to-emerald-600 rounded-full flex items-center justify-center shadow-2xl border-4 border-white">
+                             <i data-lucide="calendar-heart" class="w-12 h-12 text-white"></i>
+                         </div>
+                    </div>
+
+                    <div>
+                        <h2 class="serif-font text-2xl font-bold text-slate-900 mb-2">Book Appointment</h2>
+                        <p class="text-slate-500 leading-relaxed text-sm max-w-[280px] mx-auto font-light">
+                            Your journey to holistic healing begins here. Connect directly with our front desk via WhatsApp.
+                        </p>
+                    </div>
+
+                    <div class="w-full space-y-5">
+                        <button onclick="openWhatsApp()" class="relative w-full group overflow-hidden bg-[#25D366] text-white p-5 rounded-2xl shadow-[0_20px_40px_-10px_rgba(37,211,102,0.4)] transform hover:scale-[1.02] active:scale-[0.98] transition-all">
+                            <div class="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors"></div>
+                            <div class="relative flex flex-col items-center gap-1">
+                                <span class="text-lg font-bold flex items-center gap-2">
+                                   <i data-lucide="message-circle" class="w-6 h-6 fill-white text-white"></i> Chat on WhatsApp
+                                </span>
+                                <span class="text-[10px] text-white/90 uppercase tracking-[0.2em] font-medium">+91 ${CONFIG.whatsappNumber}</span>
+                            </div>
+                        </button>
+                        
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                             <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wide mb-3">Clinic Timings</h4>
+                             <div class="space-y-2">
+                                <div class="flex justify-between text-xs border-b border-slate-200 pb-2">
+                                    <span class="text-slate-500">Mon - Sat</span>
+                                    <span class="font-bold text-slate-800">10:00 AM - 7:00 PM</span>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-slate-500">Sunday</span>
+                                    <span class="font-bold text-red-500">Closed</span>
+                                </div>
+                             </div>
+                        </div>
+                    </div>
+
+                </div>
+                ${getFooterHTML()}
+            </div>
+            `;
+        }
+
+        function getContactHTML() {
+            return `
+            <div class="px-5 max-w-lg mx-auto space-y-6 animate-enter">
+                <div class="text-center mb-2">
+                    <h2 class="serif-font text-2xl font-bold text-teal-900">Contact Us</h2>
+                    <p class="text-slate-500 text-xs uppercase tracking-widest font-medium mt-1">We are here to help you heal</p>
+                </div>
+
+                <!-- Map -->
+                <div class="relative w-full h-56 bg-slate-200 rounded-[2rem] overflow-hidden shadow-lg border-2 border-white group">
+                   <iframe 
+                       src="${CONFIG.mapEmbed}" 
+                       width="100%" 
+                       height="100%" 
+                       style="border:0;" 
+                       allowfullscreen="" 
+                       loading="lazy" 
+                       referrerpolicy="no-referrer-when-downgrade">
+                   </iframe>
+                </div>
+
+                <!-- Info Cards -->
+                <div class="grid gap-4">
+                    <div class="glass-card p-5 rounded-2xl flex items-start gap-4">
+                        <div class="p-3 bg-teal-50 rounded-xl text-teal-700 shrink-0">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-sm mb-1">Address</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed font-light">
+                                ${CONFIG.address}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl flex items-start gap-4">
+                        <div class="p-3 bg-teal-50 rounded-xl text-teal-700 shrink-0">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-sm mb-1">Phone</h3>
+                            <p class="text-sm text-slate-600 font-bold mb-2">+91 ${CONFIG.whatsappNumber}</p>
+                            <button onclick="openWhatsApp()" class="text-xs text-teal-600 font-bold flex items-center gap-1 hover:underline">
+                                Message Now <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quote -->
+                <div class="bg-gradient-to-r from-teal-900 to-emerald-900 rounded-2xl p-6 text-center text-white shadow-lg">
+                    <i data-lucide="heart" class="w-6 h-6 mx-auto mb-3 text-teal-300 fill-teal-300"></i>
+                    <p class="serif-font text-lg font-medium mb-1">"Your Health, Our Heritage"</p>
+                    <p class="text-xs text-teal-200/80 uppercase tracking-widest">Centre for Classical Homeopathy</p>
+                </div>
+
+                ${getFooterHTML()}
+            </div>
+            `;
+        }
+
+        // --- Logic & Init ---
+
+        function switchTab(tabId) {
+            // UI Updates
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById(`nav-${tabId}`).classList.add('active');
+            window.scrollTo(0,0);
+
+            // Content Injection
+            const contentDiv = document.getElementById('app-content');
+            let html = '';
+            
+            switch(tabId) {
+                case 'home': html = getHomeHTML(); break;
+                case 'treatments': html = getTreatmentsHTML(); break;
+                case 'doctors': html = getDoctorsHTML(); break;
+                case 'appointments': html = getAppointmentsHTML(); break;
+                case 'contact': html = getContactHTML(); break;
+            }
+            
+            contentDiv.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // Boot
+        window.onload = function() {
+            switchTab('home');
+        };
+
+    </script>
+</body>
+</html>
